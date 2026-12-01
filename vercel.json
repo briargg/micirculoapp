@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/apicspfa/:path*",
+      "destination": "https://cspfa2020.dyndns.org/apicspfa/:path*"
+    }
+  ]
+}
