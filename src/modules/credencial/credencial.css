@@ -1,0 +1,338 @@
+/* =====================================================
+   CREDENCIAL DIGITAL — Formato Tarjeta DNI
+===================================================== */
+
+.credencial-scope {
+  background: #f7f9fc;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: 'Roboto', system-ui, sans-serif;
+  color: #0f1a2b;
+}
+
+.page {
+  width: 100%;
+  max-width: 500px; /* Ancho máximo para que se vea como tarjeta */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* =====================================================
+   ESTILOS TIPO DNI (La tarjeta en sí)
+===================================================== */
+.dni-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(11, 30, 61, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(11, 30, 61, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Cabecera */
+.dni-header {
+  background: linear-gradient(135deg, #16305c, #2c5aa0);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.dni-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dni-shield {
+  font-size: 24px;
+}
+
+.dni-org {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.dni-sub {
+  margin: 0;
+  font-size: 10px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dni-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dni-status.active { color: #a7f3d0; background: rgba(16, 185, 129, 0.3); }
+.dni-status.inactive { color: #fca5a5; background: rgba(239, 68, 68, 0.3); }
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Cuerpo (Foto y Datos) */
+.dni-body {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+.dni-photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dni-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(11, 30, 61, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dni-rank {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2c5aa0;
+  text-align: center;
+  background: rgba(44, 90, 160, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.dni-data-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dni-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0b1e3d;
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.dni-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dni-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.dni-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #5b6b82;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.dni-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b1e3d;
+}
+
+/* Pie (QR y Código) */
+.dni-footer {
+  background: rgba(11, 30, 61, 0.03);
+  border-top: 1px dashed rgba(11, 30, 61, 0.1);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dni-qr {
+  background: white;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+}
+
+.dni-code-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.dni-code {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #2c5aa0;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.dni-footer-text {
+  font-size: 10px;
+  color: #8a9ab5;
+}
+
+/* Familiares */
+.dni-family {
+  padding: 12px 20px;
+  background: rgba(201, 165, 75, 0.05);
+  border-top: 1px solid rgba(201, 165, 75, 0.15);
+}
+
+.dni-family ul {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dni-family li {
+  font-size: 11px;
+  background: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(11, 30, 61, 0.08);
+  color: #5b6b82;
+}
+
+/* Botones (Fuera de la tarjeta) */
+.cred-actions-wrapper {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #16305c, #2c5aa0);
+  color: white;
+  box-shadow: 0 4px 14px rgba(44, 90, 160, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(44, 90, 160, 0.35);
+}
+
+.btn-outline {
+  background: white;
+  border: 1px solid rgba(11, 30, 61, 0.1);
+  color: #5b6b82;
+}
+
+.btn-outline:hover {
+  border-color: rgba(44, 90, 160, 0.3);
+  color: #16305c;
+}
+
+/* =====================================================
+   LOGIN (Mantiene tu diseño original)
+===================================================== */
+.credential-card.search-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(11, 30, 61, 0.08);
+  border: 1px solid rgba(11, 30, 61, 0.06);
+  width: 100%;
+  max-width: 400px;
+}
+
+.cred-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cred-shield { font-size: 28px; }
+.cred-org-name { margin: 0; font-size: 1.1rem; font-weight: 800; color: #0b1e3d; }
+.cred-org-sub { margin: 0; font-size: 11px; color: #5b6b82; text-transform: uppercase; letter-spacing: 1px; }
+
+.search-icon {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.search-title { text-align: center; font-size: 1.3rem; margin: 0 0 4px; color: #0b1e3d; }
+.search-description { text-align: center; font-size: 13px; color: #5b6b82; margin-bottom: 20px; }
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(11, 30, 61, 0.1);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input:focus {
+  border-color: #2c5aa0;
+  box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+}
+
+.error-message {
+  color: #b3272d;
+  font-size: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Impresión */
+@media print {
+  .credencial-scope { background: white; padding: 0; }
+  .cred-actions-wrapper { display: none; }
+  .dni-card { box-shadow: none; border: 1px solid #000; }
+}
