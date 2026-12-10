@@ -47,7 +47,7 @@ export default function CredencialApp({ onLogout }) {
       try {
         data = raw ? JSON.parse(raw) : {}
       } catch {
-        throw new Error('La API devolvió JSON inválido')
+        throw new Error('La API devolvió JSON inválido. Revisá la conexión.')
       }
 
       if (!response.ok) {
@@ -112,7 +112,7 @@ export default function CredencialApp({ onLogout }) {
     if (onLogout) onLogout()
   }
 
-  // ============ LOGIN ============
+  // ============ VISTA DE LOGIN ============
   if (!credential) {
     return (
       <div className="credencial-scope">
@@ -160,7 +160,9 @@ export default function CredencialApp({ onLogout }) {
     )
   }
 
-  // ============ QR ============
+  // ============ VISTA DE CREDENCIALES (Titular + Familiares) ============
+  
+  // Generamos el QR del titular con sus datos reales
   const qrValue = JSON.stringify(
     {
       afiliado: {
@@ -184,13 +186,12 @@ export default function CredencialApp({ onLogout }) {
     2
   )
 
-  // ============ CREDENCIAL (Formato Tarjeta DNI) ============
   return (
     <div className="credencial-scope">
       <main className="page">
+        
+        {/* --- TARJETA DEL TITULAR --- */}
         <section className="credential-card dni-card">
-          
-          {/* CABECERA (Logo y Estado) */}
           <header className="dni-header">
             <div className="dni-logo">
               <span className="dni-shield">🛡️</span>
@@ -205,7 +206,6 @@ export default function CredencialApp({ onLogout }) {
             </div>
           </header>
 
-          {/* CUERPO (Foto + Datos Principales) */}
           <div className="dni-body">
             <div className="dni-photo-section">
               <img src={credential.photo} alt="Foto" className="dni-photo" />
@@ -236,7 +236,6 @@ export default function CredencialApp({ onLogout }) {
             </div>
           </div>
 
-          {/* PIE (QR + Código) */}
           <footer className="dni-footer">
             <div className="dni-qr">
               <QRCodeSVG value={qrValue} size={80} includeMargin={false} />
@@ -247,29 +246,90 @@ export default function CredencialApp({ onLogout }) {
               <span className="dni-footer-text">Credencial digital oficial</span>
             </div>
           </footer>
-
-          {/* FAMILIARES (Si hay) */}
-          {credential.familiares?.length > 0 && (
-            <div className="dni-family">
-              <span className="dni-label">Familiares a cargo</span>
-              <ul>
-                {credential.familiares.map((familiar, index) => (
-                  <li key={index}>
-                    {familiar.nombre || familiar.name || 'Familiar'}
-                    {' — '}
-                    {familiar.parentesco || familiar.relacion || 'Dependiente'}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
         </section>
 
-        {/* BOTONES DE ACCIÓN (Fuera de la tarjeta) */}
-        <div className="cred-actions-wrapper">
+        {/* --- TARJETAS DE FAMILIARES --- */}
+        {credential.familiares?.length > 0 && (
+          <div style={{ width: '100%', marginTop: '30px' }}>
+            <h3 style={{ textAlign: 'center', color: '#0b1e3d', marginBottom: '15px' }}>Grupo Familiar</h3>
+            
+            {credential.familiares.map((familiar, index) => {
+              // Mapeo de datos del familiar (ajustá si tu API usa otros nombres)
+              const nombre = familiar.nombre || familiar.name || 'Familiar'
+              const dni = familiar.num_doc || familiar.dni || '-'
+              const rango = familiar.type || familiar.rango || 'Dependiente'
+              const parentesco = familiar.parentesco || familiar.relacion || 'Familiar'
+              const codigo = familiar.activation_code || '---'
+              
+              // QR real para el familiar
+              const qrFamiliar = JSON.stringify({
+                afiliado: {
+                  nombre: nombre,
+                  dni: dni,
+                  rango: rango,
+                  parentesco: parentesco,
+                  codigo_verificacion: codigo
+                },
+                generado: new Date().toISOString()
+              }, null, 2)
+
+              return (
+                <section key={index} className="credential-card dni-card" style={{ marginBottom: '20px' }}>
+                  <header className="dni-header">
+                    <div className="dni-logo">
+                      <span className="dni-shield">🛡️</span>
+                      <div>
+                        <h1 className="dni-org">CSPFA</h1>
+                        <p className="dni-sub">Grupo Familiar</p>
+                      </div>
+                    </div>
+                  </header>
+
+                  <div className="dni-body">
+                    <div className="dni-photo-section">
+                      <img 
+                        src={`https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=1a3460&color=fff&size=256`} 
+                        alt="Foto" 
+                        className="dni-photo" 
+                      />
+                      <p className="dni-rank">{rango}</p>
+                    </div>
+
+                    <div className="dni-data-section">
+                      <div className="dni-name">{nombre}</div>
+                      <div className="dni-grid">
+                        <div className="dni-item">
+                          <span className="dni-label">DNI</span>
+                          <span className="dni-value">{dni}</span>
+                        </div>
+                        <div className="dni-item">
+                          <span className="dni-label">Parentesco</span>
+                          <span className="dni-value">{parentesco}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <footer className="dni-footer">
+                    <div className="dni-qr">
+                      <QRCodeSVG value={qrFamiliar} size={80} includeMargin={false} />
+                    </div>
+                    <div className="dni-code-section">
+                      <span className="dni-label">Código de Verificación</span>
+                      <span className="dni-code">{codigo}</span>
+                      <span className="dni-footer-text">Credencial familiar</span>
+                    </div>
+                  </footer>
+                </section>
+              )
+            })}
+          </div>
+        )}
+
+        {/* --- BOTONES DE ACCIÓN --- */}
+        <div className="cred-actions-wrapper" style={{ marginTop: '20px' }}>
           <button className="btn btn-primary" onClick={() => setTimeout(() => window.print(), 300)}>
-            🖨 Imprimir
+            🖨 Imprimir Todo
           </button>
           <button className="btn btn-outline" onClick={logout}>
             🚪 Cerrar sesión

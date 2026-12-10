@@ -1,5 +1,5 @@
 import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -9,9 +9,14 @@ import Turismo from './pages/Turismo'
 import Campos from './pages/Campos'
 
 export default function App() {
+  const location = useLocation()
+  // Ocultamos el menú y el footer solo en la vista de credencial
+  const isCredencial = location.pathname === '/credencial'
+
   return (
     <div className="app-shell">
-      <Navbar />
+      {!isCredencial && <Navbar />}
+      
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -22,7 +27,8 @@ export default function App() {
           <Route path="/descargar" element={<Placeholder title="Descargar App" />} />
         </Routes>
       </main>
-      <Footer />
+
+      {!isCredencial && <Footer />}
     </div>
   )
 }

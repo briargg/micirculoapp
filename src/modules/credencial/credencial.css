@@ -315,6 +315,7 @@
   font-size: 14px;
   outline: none;
   transition: all 0.2s;
+  box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
 }
 
 .input:focus {
@@ -330,9 +331,14 @@
   text-align: center;
 }
 
-/* Impresión */
+/* Impresión (Para que las tarjetas no se corten) */
 @media print {
   .credencial-scope { background: white; padding: 0; }
   .cred-actions-wrapper { display: none; }
-  .dni-card { box-shadow: none; border: 1px solid #000; }
+  .dni-card { 
+    box-shadow: none; 
+    border: 1px solid #000; 
+    page-break-inside: avoid; /* Evita que una tarjeta se corte a la mitad */
+    margin-bottom: 20px;
+  }
 }
