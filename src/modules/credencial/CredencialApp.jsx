@@ -63,7 +63,7 @@ export default function CredencialApp({ onLogout }) {
 
       let user = {}
       try {
-        user = JSON.parse(data.user)
+        user = typeof data.user === 'string' ? JSON.parse(data.user) : data.user
       } catch {
         throw new Error('No se pudo parsear el usuario')
       }
@@ -160,31 +160,24 @@ export default function CredencialApp({ onLogout }) {
     )
   }
 
-  // ============ VISTA DE CREDENCIALES (Titular + Familiares) ============
+  // ============ VISTA DE CREDENCIALES ============
   
-  // Generamos el QR del titular con sus datos reales
-  const qrValue = JSON.stringify(
-    {
-      afiliado: {
-        id: credential.id,
-        nombre: credential.name,
-        email: credential.email,
-        dni: credential.dni,
-        nro_socio: credential.nro_soc,
-        nro_dependencia: credential.nro_dep,
-        barra: credential.barra,
-        rango: credential.rango,
-        telefono: credential.telefono,
-        estado: credential.estado,
-        codigo_verificacion: credential.codigo,
-        vencimiento: credential.validUntil,
-      },
-      familiares: credential.familiares || [],
-      generado: new Date().toISOString(),
-    },
-    null,
-    2
-  )
+  // 🔥 NUEVO FORMATO DE QR PARA EL TITULAR 🔥
+  // En lugar de un JSON gigante, generamos un texto legible con los datos clave.
+  const qrValue = `
+CSPFA - CREDENCIAL DIGITAL
+--------------------------
+TITULAR: ${credential.name}
+DNI: ${credential.dni || '-'}
+N° SOCIO: ${credential.nro_soc || '-'}
+DEPENDENCIA: ${credential.nro_dep || '-'}
+RANGO: ${credential.rango || '-'}
+ESTADO: ${credential.estado}
+VÁLIDA HASTA: ${credential.validUntil}
+CÓD. VERIFICACIÓN: ${credential.codigo || '---'}
+--------------------------
+Generado: ${new Date().toLocaleString()}
+  `.trim();
 
   return (
     <div className="credencial-scope">
@@ -238,7 +231,8 @@ export default function CredencialApp({ onLogout }) {
 
           <footer className="dni-footer">
             <div className="dni-qr">
-              <QRCodeSVG value={qrValue} size={80} includeMargin={false} />
+              {/* Aumentamos el tamaño a 110 para que el texto formateado se lea bien */}
+              <QRCodeSVG value={qrValue} size={110} includeMargin={false} />
             </div>
             <div className="dni-code-section">
               <span className="dni-label">Código de Verificación</span>
@@ -254,24 +248,24 @@ export default function CredencialApp({ onLogout }) {
             <h3 style={{ textAlign: 'center', color: '#0b1e3d', marginBottom: '15px' }}>Grupo Familiar</h3>
             
             {credential.familiares.map((familiar, index) => {
-              // Mapeo de datos del familiar (ajustá si tu API usa otros nombres)
               const nombre = familiar.nombre || familiar.name || 'Familiar'
               const dni = familiar.num_doc || familiar.dni || '-'
               const rango = familiar.type || familiar.rango || 'Dependiente'
               const parentesco = familiar.parentesco || familiar.relacion || 'Familiar'
               const codigo = familiar.activation_code || '---'
               
-              // QR real para el familiar
-              const qrFamiliar = JSON.stringify({
-                afiliado: {
-                  nombre: nombre,
-                  dni: dni,
-                  rango: rango,
-                  parentesco: parentesco,
-                  codigo_verificacion: codigo
-                },
-                generado: new Date().toISOString()
-              }, null, 2)
+              // 🔥 FORMATO DE QR PARA FAMILIAR 🔥
+              const qrFamiliar = `
+CSPFA - GRUPO FAMILIAR
+--------------------------
+NOMBRE: ${nombre}
+DNI: ${dni}
+PARENTESCO: ${parentesco}
+RANGO: ${rango}
+CÓD. VERIFICACIÓN: ${codigo}
+--------------------------
+Titular: ${credential.name}
+              `.trim();
 
               return (
                 <section key={index} className="credential-card dni-card" style={{ marginBottom: '20px' }}>
@@ -312,7 +306,7 @@ export default function CredencialApp({ onLogout }) {
 
                   <footer className="dni-footer">
                     <div className="dni-qr">
-                      <QRCodeSVG value={qrFamiliar} size={80} includeMargin={false} />
+                      <QRCodeSVG value={qrFamiliar} size={110} includeMargin={false} />
                     </div>
                     <div className="dni-code-section">
                       <span className="dni-label">Código de Verificación</span>
